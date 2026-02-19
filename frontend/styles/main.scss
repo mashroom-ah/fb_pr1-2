@@ -1,12 +1,16 @@
 // Практика 1: SCSS (SASS) — карточка товара
 // Требования: переменные (>=2), миксин (>=1), вложенность селекторов.
 
-$color-primary: #3498db;
-$color-bg: #111;
-$color-surface: #1b1b1b;
-$color-text: #f5f5f5;
-$radius: 14px;
-$gap: 14px;
+$color-primary: #754437;
+$color-bg: #d3c7ad;
+$color-cardbg: #6b6751;
+$color-text: black;
+$color-fav: #28374a;
+$shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.15);
+$radius-card: 20px;
+$radius: 15px;
+$gap: 15px;
+$gap-lg: 20px;
 
 // Миксин (аналог функции): задаём базовый вид кнопки.
 // Параметр $bg позволяет переиспользовать миксин для разных кнопок.
@@ -14,11 +18,12 @@ $gap: 14px;
   display: inline-block;
   padding: 10px 14px;
   border-radius: 10px;
-  background: $bg;
-  color: white;
+  background-color: $bg;
+  color: $color-text;
   text-decoration: none;
   font-weight: 600;
   line-height: 1;
+  transition: background-color 0.2s ease;
 }
 
 * { box-sizing: border-box; }
@@ -41,23 +46,28 @@ body {
 .product-card {
   display: grid;
   grid-template-columns: 220px 1fr;
-  gap: $gap;
-  background: $color-surface;
-  border-radius: $radius;
+  gap: $gap-lg;
+  background: $color-cardbg;
+  border-radius: $radius-card;
   padding: 18px;
+  box-shadow: $shadow-sm;
 
   &--accent {
-    border: 2px solid $color-primary;
+    border: 3px solid $color-primary;
   }
 
   &__image {
     border-radius: $radius;
     min-height: 160px;
+    overflow: hidden;
+    box-shadow: $shadow-sm;
 
-    // Вместо реального фото — градиент (нужно заменить на <img>)
-    background:
-      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.18), transparent 45%),
-      linear-gradient(135deg, rgba(52,152,219,0.45), rgba(155,89,182,0.35));
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
   }
 
   &__content {
@@ -78,33 +88,28 @@ body {
   }
 
   &__footer {
-    margin-top: 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-top: 10px;
     gap: 12px;
   }
 
   &__price {
     font-size: 20px;
     font-weight: 700;
+    margin-left: 10px;
   }
 }
 
 .btn {
-  // Подключаем миксин и передаём цвет фона
   @include button($color-primary);
 
   &:hover {
     filter: brightness(1.05);
   }
-}
 
-.note {
-  background: #151515;
-  border-radius: $radius;
-  padding: 16px;
-
-  &__title { margin: 0 0 10px; font-size: 18px; }
-  &__list { margin: 0; padding-left: 18px; opacity: 0.9; }
+  &.fav-btn.active {
+    background-color: $color-fav;
+  }
 }
